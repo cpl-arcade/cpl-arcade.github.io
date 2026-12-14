@@ -18,16 +18,17 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Redirect old landing pages
+      - name: Restore CPL Arcade landing page
         run: |
-          printf '%s' 'PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuLUdCIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPjx0aXRsZT5DaHJpc3RtYXMgQXJjYWRlIGhhcyBtb3ZlZDwvdGl0bGU+PGxpbmsgcmVsPSJjYW5vbmljYWwiIGhyZWY9Imh0dHBzOi8vZGF2aWRmcmVlYm9ybi5naXRodWIuaW8vY2hyaXN0bWFzLyI+PG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9aHR0cHM6Ly9kYXZpZGZyZWVib3JuLmdpdGh1Yi5pby9jaHJpc3RtYXMvIj48c2NyaXB0PmxvY2F0aW9uLnJlcGxhY2UoImh0dHBzOi8vZGF2aWRmcmVlYm9ybi5naXRodWIuaW8vY2hyaXN0bWFzLyIpOzwvc2NyaXB0PjwvaGVhZD48Ym9keT48cD5UaGUgQ2hyaXN0bWFzIEFyY2FkZSBoYXMgbW92ZWQuIDxhIGhyZWY9Imh0dHBzOi8vZGF2aWRmcmVlYm9ybi5naXRodWIuaW8vY2hyaXN0bWFzLyI+T3BlbiB0aGUgYXJjYWRlPC9hPi48L3A+PC9ib2R5PjwvaHRtbD4K' | base64 -d | tee index.html arcade/index.html
-          if ! git diff --quiet -- index.html arcade/index.html; then
+          if grep -Fq 'Christmas Arcade has moved' arcade/index.html; then
+            git fetch --depth=1 origin d2fa1831fc7937c5b66dbe6fa29965a6b452a987
+            git checkout FETCH_HEAD -- index.html arcade/index.html
             git config user.name cpl-arcade
             git config user.email 368848848+cpl-arcade@users.noreply.github.com
-            git add index.html arcade/index.html
-            git commit -m Redirect-arcade-to-new-homepage
+            git commit -m Restore-CPL-Arcade-homepage
             git push origin HEAD:main
           fi
+          grep -Fq 'class="cabinet-bank"' arcade/index.html
       - uses: actions/configure-pages@v5
       - name: Package static site
         run: |
