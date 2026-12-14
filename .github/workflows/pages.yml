@@ -18,17 +18,16 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Restore CPL Arcade landing page
+      - name: Import George Little's Tree Game once
         run: |
-          if grep -Fq 'Christmas Arcade has moved' arcade/index.html; then
-            git fetch --depth=1 origin d2fa1831fc7937c5b66dbe6fa29965a6b452a987
-            git checkout FETCH_HEAD -- index.html arcade/index.html
+          if test ! -f arcade/games/tree-game/index.html; then
+            git fetch --depth=1 https://github.com/DavidFreeborn/christmas-wars.git b4e11506b78531ef22e92e00fe5d3f39c2db8488
+            git checkout FETCH_HEAD -- arcade/games/tree-game arcade/index.html arcade/README.md
             git config user.name cpl-arcade
             git config user.email 368848848+cpl-arcade@users.noreply.github.com
-            git commit -m Restore-CPL-Arcade-homepage
+            git commit -m Import-George-Little-Tree-Game
             git push origin HEAD:main
           fi
-          grep -Fq 'class="cabinet-bank"' arcade/index.html
       - uses: actions/configure-pages@v5
       - name: Package static site
         run: |
@@ -39,6 +38,8 @@ jobs:
           test -f /tmp/cpl-site/arcade/games/snow-globe/index.html
           test -f /tmp/cpl-site/arcade/games/christmas-wars/index.html
           test -f /tmp/cpl-site/arcade/games/gravitational-harp/index.html
+          test -f /tmp/cpl-site/arcade/games/tree-game/index.html
+          grep -Fq 'href="./games/tree-game/"' /tmp/cpl-site/arcade/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/cpl-site
