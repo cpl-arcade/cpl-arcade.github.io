@@ -11,7 +11,7 @@ A static showcase for the Computational Philosophy Lab’s Christmas Hackathon 2
 | Game | Verified creator credit | Public profile | Play |
 | --- | --- | --- | --- |
 | Snow Globe | James (Jay) Robbins | [Jay’s original project](https://github.com/AspectHeat/snow-globe) | [Hosted game](https://cpl-arcade.github.io/arcade/games/snow-globe/) |
-| Tree Game | George Little | No verified public profile supplied | [Original Claude artifact](https://claude.ai/artifact/XikvcMJMKitPgrUhEfAN3d) |
+| Tree Game | George Little | No verified public profile supplied | [Hosted game](https://cpl-arcade.github.io/arcade/games/tree-game/) |
 | Gravitational Harp | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Gravitational Harp](https://cpl-arcade.github.io/arcade/games/gravitational-harp/) |
 | Christmas Wars | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Christmas Wars](https://cpl-arcade.github.io/arcade/games/christmas-wars/) |
 | Forthcoming Christmas tree game | Alice C Helliwell | [Personal website](https://www.alicehelliwell.com/) | Awaiting a playable link |
@@ -28,7 +28,7 @@ Both `assets/snow-globe-qr.svg` and `assets/snow-globe-qr.png` encode this exact
 https://cpl-arcade.github.io/arcade/games/snow-globe/
 ```
 
-On a desktop, the Phone QR button opens a modal with the QR code, a copy-link button and a direct Play link. On a touch device, Tilt play opens Snow Globe directly without showing a QR code. The creator credit points to Jay’s own source repository. Snow Globe is served under the CPL Arcade organisation’s HTTPS domain. George’s game remains linked to the original Claude Artifact until an export of the original files is available; no reconstructed version is substituted. The two games by David are also hosted locally. If the hosted path changes, regenerate both QR files and update the page links together.
+On a desktop, the Phone QR button opens a modal with the QR code, a copy-link button and a direct Play link. On a touch device, Tilt play opens Snow Globe directly without showing a QR code. The creator credit points to Jay’s own source repository. Snow Globe is served under the CPL Arcade organisation’s HTTPS domain. George’s Tree Game is hosted from the creator’s original HTML export, with its original JavaScript preserved. See [Tree Game hosting details](games/tree-game/README.md). The two games by David are also hosted locally. If the hosted path changes, regenerate both QR files and update the page links together.
 
 ## Alice’s reserved place
 
