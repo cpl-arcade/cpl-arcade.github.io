@@ -18,14 +18,14 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Import prepared release once
+      - name: Redirect old landing pages
         run: |
-          if test ! -f arcade/CPL-MIGRATION.md; then
-            git fetch --depth=1 https://github.com/DavidFreeborn/christmas-wars.git a7e4d8781adf588fee940ab58674bbde819c3964
-            git checkout FETCH_HEAD -- index.html README.md arcade .nojekyll
+          printf '%s' 'PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuLUdCIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPjx0aXRsZT5DaHJpc3RtYXMgQXJjYWRlIGhhcyBtb3ZlZDwvdGl0bGU+PGxpbmsgcmVsPSJjYW5vbmljYWwiIGhyZWY9Imh0dHBzOi8vZGF2aWRmcmVlYm9ybi5naXRodWIuaW8vY2hyaXN0bWFzLyI+PG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9aHR0cHM6Ly9kYXZpZGZyZWVib3JuLmdpdGh1Yi5pby9jaHJpc3RtYXMvIj48c2NyaXB0PmxvY2F0aW9uLnJlcGxhY2UoImh0dHBzOi8vZGF2aWRmcmVlYm9ybi5naXRodWIuaW8vY2hyaXN0bWFzLyIpOzwvc2NyaXB0PjwvaGVhZD48Ym9keT48cD5UaGUgQ2hyaXN0bWFzIEFyY2FkZSBoYXMgbW92ZWQuIDxhIGhyZWY9Imh0dHBzOi8vZGF2aWRmcmVlYm9ybi5naXRodWIuaW8vY2hyaXN0bWFzLyI+T3BlbiB0aGUgYXJjYWRlPC9hPi48L3A+PC9ib2R5PjwvaHRtbD4K' | base64 -d | tee index.html arcade/index.html
+          if ! git diff --quiet -- index.html arcade/index.html; then
             git config user.name cpl-arcade
             git config user.email 368848848+cpl-arcade@users.noreply.github.com
-            git commit -m Import-CPL-Arcade-release
+            git add index.html arcade/index.html
+            git commit -m Redirect-arcade-to-new-homepage
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5
