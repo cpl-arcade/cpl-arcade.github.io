@@ -163,7 +163,7 @@ body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b3
 .cabinet--pending .cabinet-controls:hover .play-button,.cabinet--pending .cabinet-controls:active .play-button{background:var(--accent);transform:none;box-shadow:0 5px 0 #82541f,3px 8px 0 #080e21}
 .cabinet--pending .game-preview:hover{outline-color:var(--accent);filter:none}
 #music-toggle[data-playback="waiting"] .sound-waves{opacity:.55}
-@media(min-width:1051px) and (max-width:1679px){
+@media(min-width:1051px) and (max-width:1199px){
  .games{grid-template-columns:repeat(6,minmax(0,1fr))}
  .games>.cabinet:nth-child(4){grid-column:2 / span 2}
  .games>.cabinet:nth-child(5){grid-column:4 / span 2}
@@ -172,8 +172,8 @@ body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b3
  .play-button{min-width:112px;font-size:10px;padding-inline:10px}
  .joystick{transform:scale(.85)}.arcade-buttons{gap:6px}.arcade-buttons i{width:16px;height:16px}
 }
-@media(min-width:1680px){
- .games{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@media(min-width:1200px){
+ .games{width:min(calc(100% - 88px),2200px);grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.3vw,24px)}
  .games>.cabinet,.games>.cabinet:last-child{grid-column:auto}
  .game h2{font-size:clamp(12px,.83vw,16px)}
  .cabinet-controls{padding-inline:6px;gap:6px}
@@ -232,4 +232,26 @@ body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b3
 @media(hover:none) and (any-pointer:coarse){
  .phone-qr-control{display:none}
  .phone-direct-control{display:inline-flex}
+}
+
+/* Compact five-across cabinets on laptop and standard desktop displays. */
+@media(min-width:1200px) and (max-width:1679px){
+ .cabinet{padding-inline:8px}
+ .cabinet-marquee{padding-inline:7px;min-height:126px}
+ .game h2{font-size:clamp(11px,.83vw,14px);min-height:49px}
+ .creator{font-size:17px;line-height:1.25}
+ .game-preview{border-width:8px}
+ .cabinet-controls{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding-inline:4px;gap:4px;min-height:76px}
+ .play-button{min-width:90px;min-height:43px;padding-inline:7px;font-size:10px;gap:6px}
+ .joystick{width:36px;height:42px;transform:scale(.8)}
+ .joystick::before{left:14px}.joystick i{left:4px}
+ .arcade-buttons{gap:4px}.arcade-buttons i{width:13px;height:13px}
+ .cabinet-note{padding:12px 10px;min-height:118px}
+ .game-description{font-size:clamp(17px,1.3vw,19px);line-height:1.3}
+ .cabinet-base{padding-inline:7px}
+ .cabinet-base .coin-slot{width:29px}
+ .cabinet-base .vent{width:52px}
+ .cabinet-base .cabinet-star{width:21px;height:21px}
+ .phone-button{min-height:39px;padding-inline:5px;gap:4px;font-size:15px}
+ .phone-button svg{width:14px;height:14px}
 }
