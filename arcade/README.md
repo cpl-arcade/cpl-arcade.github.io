@@ -14,7 +14,7 @@ A static showcase for the Computational Philosophy Lab’s Christmas Hackathon 2
 | Tree Game | George Little | No verified public profile supplied | [Hosted game](https://cpl-arcade.github.io/arcade/games/tree-game/) |
 | Gravitational Harp | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Gravitational Harp](https://cpl-arcade.github.io/arcade/games/gravitational-harp/) |
 | Christmas Wars | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Christmas Wars](https://cpl-arcade.github.io/arcade/games/christmas-wars/) |
-| Forthcoming Christmas tree game | Alice C Helliwell | [Personal website](https://www.alicehelliwell.com/) | Awaiting a playable link |
+| Deck the Tree | Alice C Helliwell | [Personal website](https://www.alicehelliwell.com/) | [Hosted game](https://cpl-arcade.github.io/arcade/games/deck-the-tree/) |
 
 David’s full name is David Peter Wallis Freeborn; the page uses his public byline, David Freeborn. George’s credit is George Little. Add a profile link for him only after verifying that it belongs to this contributor.
 
@@ -30,9 +30,9 @@ https://cpl-arcade.github.io/arcade/games/snow-globe/
 
 On a desktop, the Phone QR button opens a modal with the QR code, a copy-link button and a direct Play link. On a touch device, Tilt play opens Snow Globe directly without showing a QR code. The creator credit points to Jay’s own source repository. Snow Globe is served under the CPL Arcade organisation’s HTTPS domain. George’s Tree Game is hosted from the creator’s original HTML export, with its original JavaScript preserved. See [Tree Game hosting details](games/tree-game/README.md). The two games by David are also hosted locally. If the hosted path changes, regenerate both QR files and update the page links together.
 
-## Alice’s reserved place
+## Deck the Tree
 
-Alice C Helliwell has a full matching fifth cabinet, with her profile link, an explicitly decorative pixel-tree preview, and a noninteractive Coming soon control. The provisional label Christmas Tree is not a confirmed game title. When her playable URL and real screenshot are supplied, update the title, preview, description and Play links, retaining her credit. Her game is separate from George’s Tree Game.
+Alice C Helliwell’s game is hosted at `games/deck-the-tree/` from her standalone HTML export. Both the cabinet preview and Play button open it directly. The original JavaScript is unchanged. The game page adds her credit and a return link to the arcade. Trees are saved locally and shared with URL fragments. See [game documentation](games/deck-the-tree/README.md).
 
 ## Asset provenance
 
@@ -43,6 +43,7 @@ Alice C Helliwell has a full matching fifth cabinet, with her profile link, an e
 | `assets/tree-game.webp`, `assets/tree-game-spring.webp` | Actual screenshots of George’s Tree Game, showing a winter tree and a spring tree. |
 | `assets/gravitational-harp.webp` | Actual screenshot of David’s Gravitational Harp. |
 | `assets/christmas-wars.webp` | Actual screenshot of David’s Christmas Wars. |
+| `games/deck-the-tree/preview.webp` | Decorated tree rendered from Alice’s original game SVG rendering functions, widened to the cabinet screen aspect ratio. |
 | `assets/arcade-hero.webp` | Generated pixel-art hero created for this showcase, depicting a snowy red arcade cabinet and decorated tree, with a transparent background. |
 | `assets/arcade-garland.webp` | Generated transparent pixel-art evergreen garland, created for the Christmas Arcade marquee with crimson bows, gold ornaments and fairy lights. |
 | `assets/fonts/PressStart2P-Regular.woff2` | Press Start 2P, self-hosted from the [official Google Fonts source](https://github.com/google/fonts/tree/main/ofl/pressstart2p), used for the ARCADE title. Licence in `assets/fonts/PressStart2P-OFL.txt`. |
