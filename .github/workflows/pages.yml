@@ -28,6 +28,21 @@ jobs:
             git commit -m Import-George-Little-Tree-Game
             git push origin HEAD:main
           fi
+      - name: Import Alice Helliwell's Deck the Tree once
+        run: |
+          if test ! -f arcade/games/deck-the-tree/index.html; then
+            test "$(git rev-parse HEAD:arcade/index.html)" = "bf8d3bf2e849dac22dd28cd3c0ecd504f6287cb3"
+            test "$(git rev-parse HEAD:arcade/README.md)" = "01e3eb0928a189972d3c375668ea0219f48d18c1"
+            git fetch --depth=1 https://github.com/DavidFreeborn/christmas-wars.git ce06e47627c55f2377761befca1737d6727577b2
+            git checkout FETCH_HEAD -- arcade/games/deck-the-tree/index.html arcade/games/deck-the-tree/preview.webp arcade/index.html arcade/README.md
+            test "$(git rev-parse :arcade/games/deck-the-tree/index.html)" = "3941ffdd12e2097e89a400a371479479dcc57de4"
+            test "$(git rev-parse :arcade/games/deck-the-tree/preview.webp)" = "3ac26df6ec7c286eb8ff49cfe5d915e2ae2261b8"
+            test "$(git rev-parse :arcade/index.html)" = "4a2ba098ecd90017e862204ad02c8ae3a4949c1b"
+            git config user.name cpl-arcade
+            git config user.email 368848848+cpl-arcade@users.noreply.github.com
+            git commit -m Import-Alice-Helliwell-Deck-the-Tree
+            git push origin HEAD:main
+          fi
       - uses: actions/configure-pages@v5
       - name: Package static site
         run: |
@@ -40,6 +55,9 @@ jobs:
           test -f /tmp/cpl-site/arcade/games/gravitational-harp/index.html
           test -f /tmp/cpl-site/arcade/games/tree-game/index.html
           grep -Fq 'href="./games/tree-game/"' /tmp/cpl-site/arcade/index.html
+          test -f /tmp/cpl-site/arcade/games/deck-the-tree/index.html
+          test -f /tmp/cpl-site/arcade/games/deck-the-tree/preview.webp
+          grep -Fq 'href="./games/deck-the-tree/"' /tmp/cpl-site/arcade/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/cpl-site
